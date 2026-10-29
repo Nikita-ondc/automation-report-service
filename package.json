@@ -8,6 +8,8 @@
     "start": "node dist/index",
     "test": "mocha -r ts-node/register src/validations/trv11/2.0.1/*.ts",
     "test:trv14": "jest --config jest.config.js",
+    "test:jest": "jest",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.test.json",
     "build": "tsc && copyfiles -u 1 \"src/**/*.yaml\" dist/"
   },
   "keywords": [],
