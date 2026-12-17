@@ -191,6 +191,9 @@ function validateActionSequence(
       const duplicateIndex = array.findIndex(p =>
         p.action?.toLowerCase() === payload.action?.toLowerCase() &&
         p.transactionId === payload.transactionId &&
+        // Distinct message_ids are distinct messages (e.g. paginated on_search pages sent
+        // <1s apart) and must not be collapsed; only same-message duplicates are removed.
+        (p.messageId ?? null) === (payload.messageId ?? null) &&
         Math.abs(new Date(p.createdAt).getTime() - new Date(payload.createdAt).getTime()) < 1000 // Within 1 second
       );
 
