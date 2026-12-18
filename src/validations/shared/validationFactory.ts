@@ -288,31 +288,48 @@ function validateSettlementAmount(
         return;
       }
 
-      // For percent-annualized: SETTLEMENT_AMOUNT = Principal × (BFF / 100) × (Tenure in months / 12)
-      // tenureInYears is already in years, so we multiply by 12 to get months, then divide by 12
-      // This simplifies to: Principal × (BFF / 100) × tenureInYears
-      const expectedSettlementAmount =
-        principal * (bffPercentage / 100) * tenureInYears;
-      const roundedExpected = Math.round(expectedSettlementAmount * 100) / 100;
-      const difference = Math.abs(actualSettlementAmount - roundedExpected);
+      // For percent-annualized: SETTLEMENT_AMOUNT = Base × (BFF / 100) × tenureInYears
+      // (tenureInYears = months / 12). The fee base is the loan amount: senders compute it either on
+      // the PRINCIPAL_AMOUNT or on the NET_DISBURSED_AMOUNT of the quote breakup, so both are accepted.
+      // A settlement amount sent as a whole rupee is accepted when it equals the expected amount rounded
+      // to the nearest rupee (e.g. 508 for 508.33).
+      const breakupValue = (title: string): number | null => {
+        const line = order.quote.breakup.find(
+          (b: any) => b.title === title || b["@ondc/org/title_type"] === title
+        );
+        const value = parseFloat(line?.price?.value);
+        return Number.isNaN(value) ? null : value;
+      };
+      const bases: { label: string; amount: number }[] = [
+        { label: "Principal", amount: principal },
+      ];
+      const netDisbursed = breakupValue("NET_DISBURSED_AMOUNT");
+      if (netDisbursed !== null && netDisbursed !== principal) {
+        bases.push({ label: "Net disbursed amount", amount: netDisbursed });
+      }
 
-      if (difference <= tolerance) {
+      const candidates = bases.map((base) => {
+        const expected =
+          Math.round(base.amount * (bffPercentage / 100) * tenureInYears! * 100) / 100;
+        const wholeRupee =
+          Number.isInteger(actualSettlementAmount) &&
+          Math.round(expected) === actualSettlementAmount;
+        return { ...base, expected, matches: Math.abs(actualSettlementAmount - expected) <= tolerance || wholeRupee };
+      });
+      const describe = (c: { label: string; amount: number; expected: number }) =>
+        `₹${c.expected.toFixed(2)} (${c.label}: ₹${c.amount}, BFF: ${bffPercentage}%, Tenure: ${tenureInYears} years)`;
+      const matched = candidates.find((c) => c.matches);
+
+      if (matched) {
         testResults.passed.push(
           `Payment ${paymentIndex}: ${tagType} SETTLEMENT_AMOUNT calculation is correct (percent-annualized type). ` +
-          `Expected: ₹${roundedExpected.toFixed(
-            2
-          )} (Principal: ₹${principal}, BFF: ${bffPercentage}%, Tenure: ${tenureInYears} years), ` +
-          `Actual: ₹${actualSettlementAmount.toFixed(2)}`
+          `Expected: ${describe(matched)}, Actual: ₹${actualSettlementAmount.toFixed(2)}`
         );
       } else {
         testResults.failed.push(
           `Payment ${paymentIndex}: ${tagType} SETTLEMENT_AMOUNT calculation is incorrect (percent-annualized type). ` +
-          `Expected: ₹${roundedExpected.toFixed(
-            2
-          )} (Principal: ₹${principal}, BFF: ${bffPercentage}%, Tenure: ${tenureInYears} years), ` +
-          `Actual: ₹${actualSettlementAmount.toFixed(
-            2
-          )}, Difference: ₹${difference.toFixed(2)}`
+          `Expected: ${candidates.map(describe).join(" or ")}, Actual: ₹${actualSettlementAmount.toFixed(2)}, ` +
+          `Difference: ₹${Math.min(...candidates.map((c) => Math.abs(actualSettlementAmount - c.expected))).toFixed(2)}`
         );
       }
       return;
