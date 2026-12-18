@@ -53,6 +53,11 @@ export function validateQuote(
   config: QuoteValidationConfig = {}
 ): void {
 
+  if (!Array.isArray(quote?.breakup)) {
+    testResults.failed.push("Quote breakup is missing or not an array");
+    return;
+  }
+
   const getBreakupLabel = (b: QuoteBreakupItem): string => {
     const raw = b["@ondc/org/title_type"] || b.title || "";
     return typeof raw === "string" ? raw.toLowerCase() : "";
@@ -103,6 +108,7 @@ export function validateQuote(
 
   let totalBreakup = 0;
   let taxPresent = false;
+  const invalidBreakupLines: string[] = [];
 
   // Validate breakup items
   quote.breakup.forEach((breakup: QuoteBreakupItem) => {
@@ -123,10 +129,15 @@ export function validateQuote(
       }
     }
 
-    // Calculate total breakup
+    // Calculate total breakup (a line without a numeric price cannot be summed: report it, do not let it turn the total into NaN)
     if (valueStr !== undefined) {
-      totalBreakup += parseFloat(valueStr);
-      totalBreakup = parseFloat(totalBreakup.toFixed(2));
+      const amount = parseFloat(valueStr);
+      if (Number.isNaN(amount)) {
+        invalidBreakupLines.push(`'${label}' (${JSON.stringify(valueStr)})`);
+      } else {
+        totalBreakup += amount;
+        totalBreakup = parseFloat(totalBreakup.toFixed(2));
+      }
     }
 
     // Check for tax presence
@@ -151,16 +162,21 @@ export function validateQuote(
   // Validate quote total matches breakup total
   if (config.validateTotalMatch) {
     try {
+      const quotePrice = parseFloat(quote.price?.value as any);
       assert.ok(
-        parseFloat(quote.price.value) === totalBreakup,
-        `Quote price ${parseFloat(
-          quote.price.value
-        )} does not match the breakup total ${totalBreakup}`
+        !Number.isNaN(quotePrice),
+        `Quote price is missing or not a number (quote.price.value: ${JSON.stringify(quote.price?.value)})`
+      );
+      assert.ok(
+        invalidBreakupLines.length === 0,
+        `Quote breakup has lines without a numeric price, so the total cannot be checked: ${invalidBreakupLines.join(", ")}`
+      );
+      assert.ok(
+        quotePrice === totalBreakup,
+        `Quote price ${quotePrice} does not match the breakup total ${totalBreakup}`
       );
       testResults.passed.push(
-        `Quote price ${parseFloat(
-          quote.price.value
-        )} matches the breakup total ${totalBreakup}`
+        `Quote price ${quotePrice} matches the breakup total ${totalBreakup}`
       );
     } catch (error: any) {
       testResults.failed.push(error.message);
