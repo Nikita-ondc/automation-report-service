@@ -106,8 +106,11 @@ export const HEALTH_INSURANCE_FLOWS = [
   "Health_Insurance_Application(PRE-ORDER-Individual-With-ManualReview)",
   "Health_Insurance_Application(PRE-ORDER-Individual-Without-CIS)",
   "Claim_Health_Insurance(Individual)",
+  "Claim_Health_Insurance(PRE-ORDER-Individual)",
   "Renew_Health_Insurance(Individual)",
+  "Renew_Health_Insurance(PRE-ORDER-Individual)",
   "Cancel_Health_Insurance(Individual)",
+  "Cancel_Health_Insurance(PRE-ORDER-Individual)",
   "Payment_Failure_Health_Insurance(Individual)",
   "Payment_Failure_Health_Insurance(PRE-ORDER-Individual-With-ManualReview)",
   "Health_Insurance_Application(Family)",
@@ -116,8 +119,11 @@ export const HEALTH_INSURANCE_FLOWS = [
   "Health_Insurance_Application(PRE-ORDER-Family-With-ManualReview)",
   "Health_Insurance_Application(PRE-ORDER-Family-Without-CIS)",
   "Claim_Health_Insurance(Family)",
+  "Claim_Health_Insurance(PRE-ORDER-Family)",
   "Renew_Health_Insurance(Family)",
+  "Renew_Health_Insurance(PRE-ORDER-Family)",
   "Cancel_Health_Insurance(Family)",
+  "Cancel_Health_Insurance(PRE-ORDER-Family)",
   "Payment_Failure_Health_Insurance(Family)",
   "Payment_Failure_Health_Insurance(PRE-ORDER-Family-With-ManualReview)"
 ]
