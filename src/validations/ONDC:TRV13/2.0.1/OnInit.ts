@@ -64,9 +64,8 @@ export default async function on_init(
         }
 
         // Validate additional fields on item
-        if (item.quantity?.selected?.count !== undefined) {
-          result.failed.push("item.quantity.selected.count is being sent additionally");
-        }
+        // Note: on_init echoes the item quantity selected in init (item.quantity.selected.count),
+        // so it is expected here and must not be flagged.
         if (item.location_id !== undefined) {
           result.failed.push("item.location_id is being sent additionally");
         }
@@ -89,6 +88,8 @@ export default async function on_init(
         result.passed.push(`Quote has ${breakup.length} breakup item(s)`);
 
         const hasAddon = breakup.some((b: any) => {
+          // Add-ons are priced inside the item line: breakup[].item.add_ons[]
+          if (Array.isArray(b?.item?.add_ons) && b.item.add_ons.length > 0) return true;
           const title = String(b.title || '').toLowerCase();
           const type = String(b['@ondc/org/title_type'] || '').toLowerCase();
           return title.includes('add-on') || title.includes('addon') || title.includes('add_on') || type.includes('add-on') || type.includes('addon') || type.includes('add_on') || type === 'ancillary';
