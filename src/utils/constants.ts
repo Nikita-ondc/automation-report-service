@@ -106,8 +106,11 @@ export const HEALTH_INSURANCE_FLOWS = [
   "Health_Insurance_Application(PRE-ORDER-Individual-With-ManualReview)",
   "Health_Insurance_Application(PRE-ORDER-Individual-Without-CIS)",
   "Claim_Health_Insurance(Individual)",
+  "Claim_Health_Insurance(PRE-ORDER-Individual)",
   "Renew_Health_Insurance(Individual)",
+  "Renew_Health_Insurance(PRE-ORDER-Individual)",
   "Cancel_Health_Insurance(Individual)",
+  "Cancel_Health_Insurance(PRE-ORDER-Individual)",
   "Payment_Failure_Health_Insurance(Individual)",
   "Payment_Failure_Health_Insurance(PRE-ORDER-Individual-With-ManualReview)",
   "Health_Insurance_Application(Family)",
@@ -116,8 +119,11 @@ export const HEALTH_INSURANCE_FLOWS = [
   "Health_Insurance_Application(PRE-ORDER-Family-With-ManualReview)",
   "Health_Insurance_Application(PRE-ORDER-Family-Without-CIS)",
   "Claim_Health_Insurance(Family)",
+  "Claim_Health_Insurance(PRE-ORDER-Family)",
   "Renew_Health_Insurance(Family)",
+  "Renew_Health_Insurance(PRE-ORDER-Family)",
   "Cancel_Health_Insurance(Family)",
+  "Cancel_Health_Insurance(PRE-ORDER-Family)",
   "Payment_Failure_Health_Insurance(Family)",
   "Payment_Failure_Health_Insurance(PRE-ORDER-Family-With-ManualReview)"
 ]
@@ -158,8 +164,11 @@ export const SACHET_INSURANCE_FLOWS_OBJ = {
 export const MOTOR_INSURANCE_FLOWS = [
   "Motor_Insurance_Application",
   "Motor_Insurance_Application(PRE-ORDER)",
+  "Motor_Insurance_Application(With_IGM)",
   "Claim_Motor_Insurance",
-  "Cancel_Motor_Insurance"
+  "Cancel_Motor_Insurance",
+  "Payment_Failure_Motor_Insurance",
+  "Payment_Failure_Motor_Insurance(PRE-ORDER)"
 ]
 
 export const MOTOR_INSURANCE_SELECT_ACTIONS = [
