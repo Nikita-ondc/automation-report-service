@@ -230,29 +230,39 @@ function validateSettlementAmount(
     const principal = parseFloat(principalBreakup.price.value);
     const bffPercentage = parseFloat(buyerFinderFeesPercentageStr);
 
-    // Handle "percent" type: SETTLEMENT_AMOUNT = Principal × (BFF / 100)
+    // Handle "percent" type: SETTLEMENT_AMOUNT = Loan amount × (BFF / 100).
+    // The loan amount is taken either as the PRINCIPAL_AMOUNT or as the total quote price
+    // (quote.price.value, the total loan amount incl. interest and fees), so both are accepted.
+    // A whole-rupee SETTLEMENT_AMOUNT is accepted when it equals the expected amount rounded to the nearest rupee.
     if (buyerFinderFeesType === "percent") {
-      const expectedSettlementAmount = principal * (bffPercentage / 100);
-      const roundedExpected = Math.round(expectedSettlementAmount * 100) / 100;
-      const difference = Math.abs(actualSettlementAmount - roundedExpected);
+      const quoteTotal = parseFloat(order.quote?.price?.value);
+      const bases: { label: string; amount: number }[] = [
+        { label: "Principal", amount: principal },
+      ];
+      if (!Number.isNaN(quoteTotal) && quoteTotal !== principal) {
+        bases.push({ label: "Total loan amount (quote price)", amount: quoteTotal });
+      }
+      const candidates = bases.map((base) => {
+        const expected = Math.round(base.amount * (bffPercentage / 100) * 100) / 100;
+        const wholeRupee =
+          Number.isInteger(actualSettlementAmount) &&
+          Math.round(expected) === actualSettlementAmount;
+        return { ...base, expected, matches: Math.abs(actualSettlementAmount - expected) <= tolerance || wholeRupee };
+      });
+      const describe = (c: { label: string; amount: number; expected: number }) =>
+        `₹${c.expected.toFixed(2)} (${c.label}: ₹${c.amount}, BFF: ${bffPercentage}%)`;
+      const matched = candidates.find((c) => c.matches);
 
-      if (difference <= tolerance) {
+      if (matched) {
         testResults.passed.push(
           `Payment ${paymentIndex}: ${tagType} SETTLEMENT_AMOUNT calculation is correct (percent type). ` +
-          `Expected: ₹${roundedExpected.toFixed(
-            2
-          )} (Principal: ₹${principal}, BFF: ${bffPercentage}%), ` +
-          `Actual: ₹${actualSettlementAmount.toFixed(2)}`
+          `Expected: ${describe(matched)}, Actual: ₹${actualSettlementAmount.toFixed(2)}`
         );
       } else {
         testResults.failed.push(
           `Payment ${paymentIndex}: ${tagType} SETTLEMENT_AMOUNT calculation is incorrect (percent type). ` +
-          `Expected: ₹${roundedExpected.toFixed(
-            2
-          )} (Principal: ₹${principal}, BFF: ${bffPercentage}%), ` +
-          `Actual: ₹${actualSettlementAmount.toFixed(
-            2
-          )}, Difference: ₹${difference.toFixed(2)}`
+          `Expected: ${candidates.map(describe).join(" or ")}, Actual: ₹${actualSettlementAmount.toFixed(2)}, ` +
+          `Difference: ₹${Math.min(...candidates.map((c) => Math.abs(actualSettlementAmount - c.expected))).toFixed(2)}`
         );
       }
       return;

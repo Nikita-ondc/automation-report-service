@@ -77,7 +77,11 @@ export const PURCHASE_FINANCE_FLOWS = [
   // caused isPurchaseFinanceFlow (validationFactory.ts) to evaluate false for it, which dropped
   // "MERCHANT_AND_PRDOUCT_DEATILS" from the allowed xinput headings and produced false-positive
   // "Invalid xinput heading" failures for every item in this flow.
-  "Purchase_Finance_Single_Redirection_Without_AA_Cancellation"
+  "Purchase_Finance_Single_Redirection_Without_AA_Cancellation",
+  // Single-redirection variants of the update flows (same payload shape as their non-redirection siblings).
+  "Purchase_Finance_Single_Redirection_Without_AA_Loan_Foreclosure",
+  "Purchase_Finance_Single_Redirection_Without_AA_Missed_EMI_Payment",
+  "Purchase_Finance_Single_Redirection_Without_AA_Pre_Part_Payment",
 ]
 
 export const UNIFIED_CREDIT_FLOWS = [
