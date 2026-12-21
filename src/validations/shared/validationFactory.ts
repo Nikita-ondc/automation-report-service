@@ -6034,8 +6034,12 @@ export function validateTracking(
       ? new Date(location.time.timestamp)
       : null;
 
+    // Allow a small tolerance: senders commonly stamp the location a few ms after
+    // the context timestamp was generated (two separate clock reads).
+    const TRACKING_TS_TOLERANCE_MS = 1000;
+
     if (updatedAt && contextTimestamp) {
-      if (updatedAt <= contextTimestamp) {
+      if (updatedAt.getTime() <= contextTimestamp.getTime() + TRACKING_TS_TOLERANCE_MS) {
         testResults.passed.push(
           "Tracking location updated_at is not future dated w.r.t context timestamp"
         );
@@ -6048,7 +6052,7 @@ export function validateTracking(
 
     // Validate location.time.timestamp if present
     if (locationTimestamp && contextTimestamp) {
-      if (locationTimestamp <= contextTimestamp) {
+      if (locationTimestamp.getTime() <= contextTimestamp.getTime() + TRACKING_TS_TOLERANCE_MS) {
         testResults.passed.push(
           "Tracking location timestamp is not future dated w.r.t context timestamp"
         );
@@ -6189,6 +6193,10 @@ const FIS14_UPDATE_TARGETS = [
   "order.fulfillments",
 ];
 
+const INSURANCE_UPDATE_TARGETS = FIS14_UPDATE_TARGETS;
+
+const FIS_PAYMENT_UPDATE_DOMAINS = ["ONDC:FIS14",  "ONDC:FIS13"];
+
 export function validateUpdateRequestTRV10(
   message: any,
   testResults: TestResult,
@@ -6254,8 +6262,8 @@ export function createUpdateValidator(...config: string[]) {
       message,
       testResults,
       action_id,
-      context?.domain === "ONDC:FIS14"
-        ? FIS14_UPDATE_TARGETS
+      FIS_PAYMENT_UPDATE_DOMAINS.includes(context?.domain)
+        ? INSURANCE_UPDATE_TARGETS
         : TRV10_UPDATE_TARGETS
     );
 
