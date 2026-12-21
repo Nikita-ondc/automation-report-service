@@ -6162,6 +6162,10 @@ const FIS14_UPDATE_TARGETS = [
   "order.fulfillments",
 ];
 
+const INSURANCE_UPDATE_TARGETS = FIS14_UPDATE_TARGETS;
+
+const FIS_PAYMENT_UPDATE_DOMAINS = ["ONDC:FIS14", "ONDC:FIS12", "ONDC:FIS13"];
+
 export function validateUpdateRequestTRV10(
   message: any,
   testResults: TestResult,
@@ -6227,8 +6231,8 @@ export function createUpdateValidator(...config: string[]) {
       message,
       testResults,
       action_id,
-      context?.domain === "ONDC:FIS14"
-        ? FIS14_UPDATE_TARGETS
+      FIS_PAYMENT_UPDATE_DOMAINS.includes(context?.domain)
+        ? INSURANCE_UPDATE_TARGETS
         : TRV10_UPDATE_TARGETS
     );
 
