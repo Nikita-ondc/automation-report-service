@@ -9,7 +9,7 @@ export default async function issue_status(
   actionId: string
 ): Promise<TestResult> {
   const message = element?.jsonRequest?.message;
-  const result: TestResult = { response: {}, passed: [], failed: [] };
+  const result: TestResult = { response: element?.jsonResponse?.response || {}, passed: [], failed: [] };
   validateIgm1IssueStatus(message, result);
   await saveFromElement(element, sessionID, flowId, "jsonRequest");
   return result;
