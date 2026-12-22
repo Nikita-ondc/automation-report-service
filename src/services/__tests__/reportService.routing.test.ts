@@ -9,7 +9,10 @@ jest.mock("../validationModule", () => ({ validationModule: jest.fn().mockResolv
 jest.mock("../../templates/generateReport", () => ({ generateCustomHTMLReport: jest.fn(() => ({ html: "<beckn/>", flowResults: { F1: "PASS" } })) }));
 jest.mock("../../fd/report", () => ({ generateFdReport: jest.fn() }));
 jest.mock("../../templates/generateFdReport", () => ({ generateFdHTMLReport: jest.fn(() => ({ html: "<fd/>", flowResults: { fd_booking: "FAIL" } })) }));
-jest.mock("../../utils/payloadUtils", () => ({ generateTestsFromPayloads: jest.fn().mockResolvedValue({ tests: [], subscriber_id: "np" }) }));
+jest.mock("../../utils/payloadUtils", () => ({
+  generateTestsFromPayloads: jest.fn().mockResolvedValue({ tests: [], subscriber_id: "np" }),
+  resolveUsecaseKey: jest.fn(() => undefined), // main reads it on the Pramaan path
+}));
 jest.mock("axios");
 
 import axios from "axios";
@@ -40,7 +43,8 @@ describe("ReportService.generate routing", () => {
 
   it("keeps a Beckn domain that is not enabled on Pramaan", async () => {
     process.env.PRAMAAN_URL = "http://pramaan.local/run";
-    mocked(fetchSessionDetails).mockResolvedValue({ domain: "ONDC:RET10", version: "1.2.5", usecaseId: "x", npType: "BAP", flowMap: { F1: "t1" } });
+    // A made-up domain, so the test never depends on which real domains are enabled today.
+    mocked(fetchSessionDetails).mockResolvedValue({ domain: "ONDC:TEST99", version: "9.9.9", usecaseId: "x", npType: "BAP", flowMap: { F1: "t1" } });
     await new ReportService().generate("s1", { F1: [] });
     expect(mocked(axios.post).mock.calls.some(([url]) => url === "http://pramaan.local/run")).toBe(true);
     expect(generateFdReport).not.toHaveBeenCalled();

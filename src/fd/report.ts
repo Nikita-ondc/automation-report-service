@@ -9,7 +9,7 @@
  * that is not enabled, or an npType that is neither BAP nor BPP gives a report in which every
  * flow FAILs and the cause is named.
  */
-import { RedisService } from "ondc-automation-cache-lib";
+import { RedisService } from "@ondc/ondc-automation-cache-lib";
 import logger from "@ondc/automation-logger";
 import { fdRoleOfNp, fdWorkbenchRole, FdParticipantRole } from "./constants";
 import { buildCoverage, FdCoverageEntry, requirementsInScope } from "./coverage";

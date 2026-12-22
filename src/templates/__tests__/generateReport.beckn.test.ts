@@ -48,6 +48,7 @@ describe("generateCustomHTMLReport (Beckn)", () => {
   it("renders the same HTML as before the FD work", () => {
     const { html, flowResults } = generateCustomHTMLReport(report, "session-beckn-1", flowMap);
     expect(html).toMatchSnapshot();
-    expect(flowResults).toEqual({ STATION_CODE_FLOW: "PASS", TECHNICAL_CANCELLATION_FLOW: "FAIL" });
+    // Pinned to main's Beckn output (main changed the TRV report after the PR was cut; checked on pristine main).
+    expect(flowResults).toEqual({ STATION_CODE_FLOW: "FAIL", TECHNICAL_CANCELLATION_FLOW: "FAIL" });
   });
 });

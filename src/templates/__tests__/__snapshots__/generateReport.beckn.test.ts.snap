@@ -271,8 +271,8 @@ exports[`generateCustomHTMLReport (Beckn) renders the same HTML as before the FD
               </div>
             </div>
             <div class="flow-header-right">
-              <div class="validity valid">
-                Valid
+              <div class="validity invalid">
+                Invalid
               </div>
             </div>
           </div>
@@ -309,7 +309,7 @@ exports[`generateCustomHTMLReport (Beckn) renders the same HTML as before the FD
     <div class="api-header">
       <span>html_form_1</span>
       <div class="right-section">
-        <span class="ack-status no-response">invalid response</span>
+        
       </div>
     </div>
     <ul class="result-list">
@@ -320,7 +320,7 @@ exports[`generateCustomHTMLReport (Beckn) renders the same HTML as before the FD
     <div class="api-header">
       <span>form1</span>
       <div class="right-section">
-        <span class="ack-status no-response">invalid response</span>
+        
       </div>
     </div>
     <ul class="result-list">
