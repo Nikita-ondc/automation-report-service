@@ -19,13 +19,14 @@ import { ValidationAction } from "../types/actions";
  * specs, not duplicates, and are untouched.
  */
 export function loadSaveSpec(domain: string, version: string, action: string): { [k: string]: any } {
-  const isRetDomain = domain.startsWith("RET");
+  // AGR10 (Agriculture) uses the same retail message shapes, so it shares them too.
+  const usesRetailSpecs = domain.startsWith("RET") || domain === "AGR10";
   const domainSpecific = path.resolve(
     __dirname,
     `../config/save-specs/${domain}/${version}/${action}.yaml`
   );
   const specPath =
-    !isRetDomain || existsSync(domainSpecific)
+    !usesRetailSpecs || existsSync(domainSpecific)
       ? domainSpecific
       : path.resolve(__dirname, `../config/save-specs/RET10/${version}/${action}.yaml`);
   const content = readFileSync(specPath, "utf8");

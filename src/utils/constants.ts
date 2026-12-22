@@ -241,6 +241,7 @@ export const ENABLED_DOMAINS: String[] = [
   "ONDC:TRV14:2.0.0",
   "ONDC:FIS14:2.1.0",
   "ONDC:RETeB2B:1.2.5",
+  "ONDC:AGR10:1.2.0",
   "ONDC:RET10:1.2.0",
   "ONDC:RET10:1.2.5",
   "ONDC:RET11:1.2.0",
