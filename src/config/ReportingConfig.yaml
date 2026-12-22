@@ -8036,6 +8036,220 @@ domains:
           "Buyer_Initiated_Return_(Full_Order_and_Partial_Order)": [select, on_select, init, on_init, confirm, on_confirm, on_status_accepted, on_status_packed, on_status_agent_assigned, on_status_picked, on_status_out_for_delivery, on_status_order_delivered, update_return, on_update_return_init, on_update_return_approved, on_update_return_picked, update_settlement_trail, on_update_settlement_trail]
 
         validationModules: "../validations/ONDC:RETeB2B/validator#validate"
+  ONDC:AGR10:
+    versions:
+      "1.2.0":
+        # Flow ids, tags and steps[].api sequences from automation-specifications
+        # draft-AGR10-1.2.0 config/flows/index.yaml and config/flows/Agriculture/*.yaml.
+        # The IGM flows are not tagged REPORTABLE there, so they are optional here.
+        flows:
+          "Buyer_Delivery":
+            - select
+            - on_select
+            - init
+            - on_init
+            - confirm
+            - on_confirm
+            - on_status
+            - on_status
+            - update
+            - on_update
+            - update
+            - on_update
+          "Buyer_Initiated_Return_(Full_Order_and_Partial_Order)":
+            - select
+            - on_select
+            - init
+            - on_init
+            - confirm
+            - on_confirm
+            - on_status
+            - on_status
+            - on_status
+            - on_status
+            - on_status
+            - on_status
+            - update
+            - on_update
+            - on_update
+            - on_update
+            - update
+            - on_update
+          "Buyer_Side_Order_Cancellation":
+            - select
+            - on_select
+            - init
+            - on_init
+            - confirm
+            - on_confirm
+            - cancel
+            - on_cancel
+          "Merchant_Side_RTO_and_Part_Order_Cancellation_Flow":
+            - select
+            - on_select
+            - init
+            - on_init
+            - confirm
+            - on_confirm
+            - on_update
+            - update
+            - on_status
+            - on_status
+            - on_status
+            - on_status
+            - on_cancel
+            - update
+            - on_status
+          "Order_to_confirm_to_fulfillment_(Prepaid)":
+            - select
+            - on_select
+            - init
+            - on_init
+            - confirm
+            - on_confirm
+            - on_status
+            - on_status
+            - on_status
+            - on_status
+            - track
+            - on_track
+            - on_status
+            - on_status
+          "Out_of_Stock(Error_code)":
+            - select
+            - on_select
+            - select
+            - on_select
+            - init
+            - on_init
+            - confirm
+            - on_confirm
+            - on_status
+            - on_status
+            - on_status
+            - on_status
+            - track
+            - on_track
+            - on_status
+            - on_status
+          "Search_and_Custom_Menu_(Full_Catalog_City)":
+            - search
+            - on_search
+          "Search_and_Custom_Menu_(Incremental_Push)":
+            - search
+            - on_search
+            - on_search
+            - on_search
+            - search
+          "Discovery_Flow_incremental_catalog_refresh_pull":
+            - search
+            - on_search
+            - search
+            - on_search
+          "Order_to_confirm_to_fulfillment__Prepaid_with_igm_1.0.0":
+            - select
+            - on_select
+            - init
+            - on_init
+            - confirm
+            - on_confirm
+            - on_status
+            - on_status
+            - on_status
+            - on_status
+            - track
+            - on_track
+            - on_status
+            - on_status
+            - issue
+            - on_issue
+            - on_issue_status
+            - issue
+          "Order_to_confirm_to_fulfillment__Prepaid_with_IGM_No_Action_v-2.0.0":
+            - select
+            - on_select
+            - init
+            - on_init
+            - confirm
+            - on_confirm
+            - on_status
+            - on_status
+            - on_status
+            - on_status
+            - track
+            - on_track
+            - on_status
+            - on_status
+            - issue
+            - on_issue
+            - on_issue
+            - issue
+            - on_issue
+            - issue
+            - on_status
+          "Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Rejection_v-2.0.0":
+            - select
+            - on_select
+            - init
+            - on_init
+            - confirm
+            - on_confirm
+            - on_status
+            - on_status
+            - on_status
+            - on_status
+            - track
+            - on_track
+            - on_status
+            - on_status
+            - issue
+            - on_issue
+            - on_issue
+            - issue
+            - on_issue
+            - on_issue
+            - issue
+            - on_issue
+            - on_issue
+            - issue
+            - on_issue
+            - issue
+            - on_update
+          "Order_to_confirm_to_fulfillment__Prepaid_with_IGM_v-2.0.0":
+            - select
+            - on_select
+            - init
+            - on_init
+            - confirm
+            - on_confirm
+            - on_status
+            - on_status
+            - on_status
+            - on_status
+            - track
+            - on_track
+            - on_status
+            - on_status
+            - issue
+            - on_issue
+            - on_issue
+            - issue
+            - on_issue
+            - on_issue
+            - issue
+            - on_issue
+            - issue
+            - on_update
+          "Catalog_Rejection_Flow":
+            - search
+            - on_search
+            - catalog_rejection
+        optional_flows:
+          - "Order_to_confirm_to_fulfillment__Prepaid_with_igm_1.0.0"
+          - "Order_to_confirm_to_fulfillment__Prepaid_with_IGM_No_Action_v-2.0.0"
+          - "Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Rejection_v-2.0.0"
+          - "Order_to_confirm_to_fulfillment__Prepaid_with_IGM_v-2.0.0"
+        validationModules: "../validations/ONDC:AGR10/validator#validate"
   ONDC:RET10:
     versions:
       "1.2.5":

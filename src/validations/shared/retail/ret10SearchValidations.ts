@@ -38,6 +38,8 @@ import { statutory_reqs } from "./categoryTables/statutoryEnum";
  * deliberately excluded — it has its own separate on_search port.
  */
 const CATEGORY_TABLES: Record<string, { json: any; label: string }> = {
+  // AGR10 1.2.0 allows only the grocery category ids (spec ITEMS_CATEGORY_ID).
+  AGR10: { json: groceryJSON, label: "Grocery" },
   RET10: { json: groceryJSON, label: "Grocery" },
   RET12: { json: fashion, label: "Fashion" },
   RET13: { json: BPCJSON, label: "BPC" },
