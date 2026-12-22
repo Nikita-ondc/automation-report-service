@@ -105,7 +105,7 @@ export const PURCHASE_FINANCE_FLOWS_SKIP_VALIDATION = [
 
 export const HEALTH_INSURANCE_FLOWS = [
   "Health_Insurance_Application(Individual)",
-  "Health_Insurance_Application(Individual_With_IGM)",
+  "Health_Insurance_Application(Individual)_With_IGM(v-1.0.0)",
   "Health_Insurance_Application(PRE-ORDER-Individual)",
   "Health_Insurance_Application(PRE-ORDER-Individual-With-ManualReview)",
   "Health_Insurance_Application(PRE-ORDER-Individual-Without-CIS)",
@@ -118,7 +118,7 @@ export const HEALTH_INSURANCE_FLOWS = [
   "Payment_Failure_Health_Insurance(Individual)",
   "Payment_Failure_Health_Insurance(PRE-ORDER-Individual-With-ManualReview)",
   "Health_Insurance_Application(Family)",
-  "Health_Insurance_Application(Family_With_IGM)",
+ "Health_Insurance_Application(Family)_With_IGM(v-1.0.0)",
   "Health_Insurance_Application(PRE-ORDER-Family)",
   "Health_Insurance_Application(PRE-ORDER-Family-With-ManualReview)",
   "Health_Insurance_Application(PRE-ORDER-Family-Without-CIS)",
