@@ -11,6 +11,7 @@ import {
   LogsInputError,
   parseLogsFile,
 } from "../utils/logsAdapter";
+import { isFdDomain } from "../fd/constants";
 
 /**
  * Builds the HTML report from an uploaded logs file instead of a live workbench session.
@@ -26,6 +27,11 @@ export async function generateReportFromLogs(
 ): Promise<{ html: string; flowResults: Record<string, "PASS" | "FAIL">; transactionId: string }> {
   const entries = parseLogsFile(rawLogs);
   const { domain, version } = detectDomainVersion(entries);
+  // FD (ONDC:FIS14:FD) is judged by the FD report on a live session (src/fd), never by the Beckn
+  // validators this path runs.
+  if (isFdDomain(domain)) {
+    throw new LogsInputError(`${domain} is judged from a live FD session; log upload reports do not cover FD.`);
+  }
 
   const rawKey = `${domain}:${version}${usecaseId ? `:${usecaseId}` : ""}`;
   const enabledKey = ENABLED_DOMAINS.find(
