@@ -8,6 +8,8 @@
     "start": "node dist/index",
     "test": "mocha -r ts-node/register src/validations/trv11/2.0.1/*.ts",
     "test:trv14": "jest --config jest.config.js",
+    "test:jest": "jest",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.test.json",
     "build": "tsc && copyfiles -u 1 \"src/**/*.yaml\" dist/"
   },
   "keywords": [],
@@ -17,6 +19,7 @@
     "@cucumber/cucumber": "^11.1.1",
     "@ondc/automation-logger": "^1.0.0",
     "@ondc/ondc-automation-cache-lib": "^2.1.0",
+    "@ondc/fd-contract": "file:vendor/ondc-fd-contract-0.0.0.tgz",
     "@opentelemetry/api": "1.9.0",
     "@opentelemetry/auto-instrumentations-node": "0.57.1",
     "@opentelemetry/exporter-jaeger": "2.0.0",

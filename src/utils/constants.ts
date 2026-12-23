@@ -259,6 +259,10 @@ export const ENABLED_DOMAINS: String[] = [
   "ONDC:RET18:1.2.0",
   "ONDC:RET18:1.2.5",
   "nic2004:60232:1.2.0",
+  // FD is judged by the FD module (src/fd), never by the Beckn validators or Pramaan;
+  // reportService routes every ONDC:FIS14:FD session there and fails closed for an FD
+  // version that is not listed here.
+  "ONDC:FIS14:FD:0.1.4",
 ];
 
 // Usecase-level enabling: Map of domain:version -> allowed usecases
