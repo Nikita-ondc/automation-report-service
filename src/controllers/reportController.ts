@@ -1,3 +1,4 @@
+import { clearReportRunState } from "../utils/redisUtils";
 import { Request, Response } from "express";
 import logger from "@ondc/automation-logger";
 import { MESSAGES } from "../utils/messages";
@@ -22,6 +23,7 @@ export async function generateReportController(
     // Extract flowIdToPayloadIdsMap and flow_summary from body
     const { flow_summary, ...flowIdToPayloadIdsMap } = req?.body as Record<string, any>;
     logger.info("flow_summary=>>>", flow_summary);
+    await clearReportRunState(sessionId);
     const htmlReport = await new ReportService().generate(
       sessionId,
       flowIdToPayloadIdsMap as Record<string, string[]>,
