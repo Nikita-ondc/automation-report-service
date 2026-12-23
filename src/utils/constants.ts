@@ -117,6 +117,11 @@ export const HEALTH_INSURANCE_FLOWS = [
   "Cancel_Health_Insurance(PRE-ORDER-Individual)",
   "Payment_Failure_Health_Insurance(Individual)",
   "Payment_Failure_Health_Insurance(PRE-ORDER-Individual-With-ManualReview)",
+  "Health_Insurance_Application(Individual)_Offer_Update",
+  "Health_Insurance_Application(PRE-ORDER-Individual-With-ManualReview)_Offer_Update",
+  "Health_Insurance_Application(PRE-ORDER-Individual-With-ManualReview)_Offer_Update_Rejected",
+  "Health_Insurance_Application(Individual)_Offer_Update_Rejected",
+  "Health_Insurance_Application(PRE-ORDER-Individual-Without-PED) ",
   "Health_Insurance_Application(Family)",
  "Health_Insurance_Application(Family)_With_IGM(v-1.0.0)",
   "Health_Insurance_Application(PRE-ORDER-Family)",
@@ -129,7 +134,8 @@ export const HEALTH_INSURANCE_FLOWS = [
   "Cancel_Health_Insurance(Family)",
   "Cancel_Health_Insurance(PRE-ORDER-Family)",
   "Payment_Failure_Health_Insurance(Family)",
-  "Payment_Failure_Health_Insurance(PRE-ORDER-Family-With-ManualReview)"
+  "Payment_Failure_Health_Insurance(PRE-ORDER-Family-With-ManualReview)",
+  "Health_Insurance_Application(PRE-ORDER-Family-Without-PED)"
 ]
 
 export const GIFT_CARD_FLOWS = [
@@ -145,15 +151,15 @@ export const SACHET_INSURANCE_FLOWS = [
   "Discovery_of_Insurer_Providers_and_Master_Policies",
   "Discovery_of_Products_from_Master_Policies (Accidental Insurance)",
   "Purchase_Journey_Accidental_Insurance",
-  "Purchase_Journey_Accidental_Insurance_with_igm_1.0.0",
+  // "Purchase_Journey_Accidental_Insurance_with_igm_1.0.0",
   "CD_Balance_Error_Accidental_Insurance",
   "Discovery_of_Products_from_Master_Policies (Hospicash Insurance)",
   "Purchase_Journey_Hospicash_Insurance",
-  "Purchase_Journey_Hospicash_Insurance_with_igm_1.0.0",
+  // "Purchase_Journey_Hospicash_Insurance_with_igm_1.0.0",
   "CD_Balance_Error_Hospicash_Insurance",
   "Discovery_of_Products_from_Master_Policies (Transit Insurance)",
   "Purchase_Journey_Transit_Insurance",
-  "Purchase_Journey_Transit_Insurance_with_igm_1.0.0",
+  // "Purchase_Journey_Transit_Insurance_with_igm_1.0.0",
   "CD_Balance_Error_Transit_Insurance"
 ]
 
