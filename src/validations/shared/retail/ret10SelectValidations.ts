@@ -247,7 +247,9 @@ export async function validateRet10Select(
       } else {
         testResults.passed.push("select: context.city matches on_search");
       }
-      if (onSearchData.context.timestamp && context?.timestamp && onSearchData.context.timestamp >= context.timestamp) {
+      if (onSearchData.fromOtherFlow) {
+        testResults.passed.push("select: context.timestamp ordering skipped (on_search belongs to another flow)");
+      } else if (onSearchData.context.timestamp && context?.timestamp && onSearchData.context.timestamp >= context.timestamp) {
         testResults.failed.push("select: context.timestamp must be after on_search's timestamp");
       } else if (onSearchData.context.timestamp && context?.timestamp) {
         testResults.passed.push("select: context.timestamp is after on_search's timestamp");

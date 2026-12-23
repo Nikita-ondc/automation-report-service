@@ -1,11 +1,12 @@
-// Jest is used only for the TRV14 report validations and the GCR checks (npm run test:trv14);
-// the existing `npm test` (mocha) is unchanged.
+// Jest runs the unit tests in the __tests__ folders under src: the TRV14 report validations, the
+// GCR checks, the FD judge, and the snapshot that pins the Beckn HTML report. The older mocha
+// script (`npm test`) is left as it was.
 module.exports = {
-  preset: "ts-jest",
   testEnvironment: "node",
-  testMatch: [
-    "<rootDir>/src/validations/ONDC:TRV14/__tests__/**/*.test.ts",
-    "<rootDir>/src/gcr/__tests__/**/*.test.ts",
-  ],
+  roots: ["<rootDir>/src"],
+  testMatch: ["**/__tests__/**/*.test.ts"],
+  transform: {
+    "^.+\\.ts$": ["ts-jest", { tsconfig: "<rootDir>/tsconfig.test.json" }],
+  },
   testTimeout: 120000,
 };
