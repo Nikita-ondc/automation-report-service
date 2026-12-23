@@ -86,6 +86,8 @@ export interface SessionOptions {
   durationMs?: (action: string, sender: "NP" | "WORKBENCH") => number | undefined;
   /** The bank's Ed25519 key (base64 seed and public key). Default: a fresh pair. One run, one key. */
   bankKey?: { seed: string; publicKey: string };
+  /** Both engines' fixtures, as a generated session's are. Default: the engine's own. */
+  fixtures?: unknown;
 }
 
 export interface Tweaks {
@@ -154,6 +156,7 @@ export class Session {
       role: "DEPOSIT_ISSUER",
       clock,
       uuid,
+      ...(opts.fixtures !== undefined && { fixtures: opts.fixtures }),
     });
     s.app = contract.createEngine({
       spec: SPEC_TEXT,
@@ -164,6 +167,7 @@ export class Session {
       uuid,
       counterparty: BANK,
       keyLookup: s.keyLookup,
+      ...(opts.fixtures !== undefined && { fixtures: opts.fixtures }),
     });
     s.issuerState = s.issuer.initialState();
     s.appState = s.app.initialState(s.transactionId);

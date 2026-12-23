@@ -7,7 +7,7 @@ import { setFdContractLoaderForTests } from "../engine";
 import { evaluateIssuance } from "../certificate";
 import { FdReportInput, generateFdReport } from "../report";
 import { generateFdHTMLReport } from "../../templates/generateFdReport";
-import { BOOKING_PLAN_FLOWS, certificationRun, reportInput, SPEC_TEXT, Session, TABLE, TXN } from "./journey";
+import { BOOKING_PLAN_FLOWS, certificationRun, contract, reportInput, SPEC_TEXT, Session, TABLE, TXN } from "./journey";
 
 const sources = async () => ({ spec: SPEC_TEXT, routes: TABLE });
 
@@ -181,6 +181,30 @@ describe("generateFdReport", () => {
     });
     expect(noSpec.verdict).toBe("FAIL");
     expect(noSpec.error).toMatch(/FD_SPEC is not set/);
+  });
+
+  it("re-judges a generated session on the fixtures its engine ran on", async () => {
+    // A generated session's engine runs on fixtures built from its declaration (here: the
+    // default scheme under another id). The judge must load them, or the same run fails.
+    const fixtures = JSON.parse(JSON.stringify(contract.defaultFixtures()).split("SCH-EXBANK-REGULAR-001").join("SCH-GENERATED-001"));
+    const session = await (await Session.create("BAP", { fixtures })).book();
+    const key = "FDGEN::fixtures::test";
+    const generated = inputFor(session);
+    generated.sessionDetails = { ...generated.sessionDetails, fdFixturesKey: key };
+    const deps = { loadSources: sources, keyLookup: session.keyLookup };
+
+    const report = await generateFdReport(generated, { ...deps, loadFixtures: async (k) => (k === key ? fixtures : undefined) });
+    expect(report.error).toBeUndefined();
+    expect(report.flows.map((f) => [f.flowId, f.verdict])).toEqual([["fd_booking", "PASS"]]);
+
+    // Judged on the engine's defaults instead (the bug this pins), the same run fails.
+    const onDefaults = await generateFdReport(inputFor(session), deps);
+    expect(onDefaults.flows.map((f) => [f.flowId, f.verdict])).toEqual([["fd_booking", "FAIL"]]);
+
+    // Fixtures gone from the cache: fail closed, naming the key.
+    const gone = await generateFdReport(generated, { ...deps, loadFixtures: async () => undefined });
+    expect(gone.verdict).toBe("FAIL");
+    expect(gone.error).toContain(key);
   });
 
   it("escapes what a participant sent", async () => {
