@@ -76,7 +76,10 @@ export const fetchFlowData = async (
       // key format for these two is already transaction-scoped only (no
       // flowId), making a session-wide lookup meaningful.
       if (key === "on_search" || key === "search") {
-        return await fetchFlowDataSessionWide(sessionId, key);
+        const borrowed = await fetchFlowDataSessionWide(sessionId, key);
+        // Marked so callers can skip ordering checks: another flow's
+        // discovery call may well be newer than this flow's calls.
+        return borrowed && { ...borrowed, fromOtherFlow: true };
       }
       logger.error(`No data found for key: ${redisKey}`,
         {meta: { sessionId, flowId, transactionId, key }
@@ -136,6 +139,23 @@ const fetchFlowDataSessionWide = async (
       { error, meta: { sessionId, key } }
     );
     return null;
+  }
+};
+
+// Checks that compare a call with the previous one keep their state in Redis.
+// Clear it before a report run, or a regenerated report compares the first call
+// against the last call of the earlier run.
+export const clearReportRunState = async (sessionId: string): Promise<void> => {
+  try {
+    const keys = await RedisService.getAllKeys(
+      `${sessionId}:*:ret10_on_status_last_timestamp`
+    );
+    for (const key of keys || []) {
+      await RedisService.deleteKey(key);
+    }
+  } catch (error) {
+    logger.error("Error clearing report run state",
+      { error, meta: { sessionId } });
   }
 };
 
