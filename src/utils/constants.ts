@@ -117,11 +117,6 @@ export const HEALTH_INSURANCE_FLOWS = [
   "Cancel_Health_Insurance(PRE-ORDER-Individual)",
   "Payment_Failure_Health_Insurance(Individual)",
   "Payment_Failure_Health_Insurance(PRE-ORDER-Individual-With-ManualReview)",
-  "Health_Insurance_Application(Individual)_Offer_Update",
-  "Health_Insurance_Application(PRE-ORDER-Individual-With-ManualReview)_Offer_Update",
-  "Health_Insurance_Application(PRE-ORDER-Individual-With-ManualReview)_Offer_Update_Rejected",
-  "Health_Insurance_Application(Individual)_Offer_Update_Rejected",
-  "Health_Insurance_Application(PRE-ORDER-Individual-Without-PED) ",
   "Health_Insurance_Application(Family)",
  "Health_Insurance_Application(Family)_With_IGM(v-1.0.0)",
   "Health_Insurance_Application(PRE-ORDER-Family)",
@@ -134,8 +129,7 @@ export const HEALTH_INSURANCE_FLOWS = [
   "Cancel_Health_Insurance(Family)",
   "Cancel_Health_Insurance(PRE-ORDER-Family)",
   "Payment_Failure_Health_Insurance(Family)",
-  "Payment_Failure_Health_Insurance(PRE-ORDER-Family-With-ManualReview)",
-  "Health_Insurance_Application(PRE-ORDER-Family-Without-PED)"
+  "Payment_Failure_Health_Insurance(PRE-ORDER-Family-With-ManualReview)"
 ]
 
 export const GIFT_CARD_FLOWS = [
