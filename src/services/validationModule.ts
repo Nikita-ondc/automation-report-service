@@ -750,28 +750,8 @@ export async function validationModule(
     // concurrently instead; the shared limiter inside externalSchemaValidator.ts
     // caps how many external validator calls are actually in flight at once,
     // so this doesn't translate into unbounded concurrent load downstream.
-    // Only flows declared in this domain/usecase's ReportingConfig are reportable.
-    // domainConfig.flows comes from a successfully loaded config; an empty object there
-    // means config loading itself failed (e.g. no session details at all), in which case
-    // we fall back to the old behavior rather than silently dropping every flow.
-    const knownFlows = Object.keys(domainConfig?.flows || {});
-    const reportableFlowIds =
-      knownFlows.length > 0
-        ? Object.keys(groupedPayloads).filter((flowId) => knownFlows.includes(flowId))
-        : Object.keys(groupedPayloads);
-
-    const skippedFlowIds = Object.keys(groupedPayloads).filter(
-      (flowId) => !reportableFlowIds.includes(flowId)
-    );
-    if (skippedFlowIds.length > 0) {
-      logger.warning("Skipping non-reportable/unknown flow(s) in report generation", {
-        sessionID,
-        skippedFlowIds,
-      });
-    }
-
     await Promise.all(
-      reportableFlowIds.map(async (flowId) => {
+      Object.keys(groupedPayloads).map(async (flowId) => {
         try {
           const requiredSequence = domainConfig?.flows?.[flowId];
           const payloads = groupedPayloads[flowId];
